@@ -1,0 +1,114 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELEMENT GAMES | Periodic Table Normal</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="header">
+      <div class="brand">🧪 ELEGUESS</div>
+      <h1>เกมทายสัญลักษณ์ธาตุ</h1>
+      <p>จำชื่อธาตุให้ได้ แล้วเติมสัญลักษณ์ลงในตารางธาตุให้ครบ!</p>
+    </header>
+
+    <main class="game-card">
+      <div class="top-bar">
+        <span>PERIODIC TABLE NORMAL</span>
+        <span id="status">● พร้อมเล่น</span>
+      </div>
+
+      <div class="play-layout">
+        <aside class="game-panel">
+          <section class="instruction">
+            <h2>วิธีเล่น</h2>
+            <p>ดูชื่อธาตุภาษาไทยและภาษาอังกฤษ แล้วพิมพ์สัญลักษณ์ให้ถูกต้อง ตอบถูกจะเปิดช่องธาตุและได้รับ 10 คะแนนต่อธาตุ</p>
+          </section>
+
+          <section class="question-area">
+            <div class="question-label">ธาตุที่คุณต้องค้นหา</div>
+            <div class="score-rule">⭐ ตอบถูก 1 ธาตุ · รับ 10 คะแนน</div>
+
+            <div class="element-question">
+              <div class="question-number" id="questionNumber">ELEMENT 001</div>
+              <h2 id="elementNameTh">กดเริ่มเกมเพื่อเล่น</h2>
+              <p id="elementNameEn">Press start to begin</p>
+            </div>
+
+            <form id="guessForm" class="guess-area">
+              <label for="guessInput">สัญลักษณ์ของธาตุนี้คืออะไร?</label>
+              <div class="input-row">
+                <input type="text" id="guessInput" placeholder="พิมพ์สัญลักษณ์ เช่น H, Na, Fe" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="3" disabled>
+                <button type="submit" id="submitGuess" disabled>ตอบคำถาม</button>
+              </div>
+            </form>
+
+            <div id="message" class="message" aria-live="polite">กดปุ่มเริ่มเกมเพื่อสุ่มธาตุแรก</div>
+            <button id="newGame" class="new-game-button" type="button">เริ่มเกม ↻</button>
+            <button id="revealAll" class="reveal-button" type="button">เปิดเผยธาตุทั้งหมด</button>
+          </section>
+
+          <section class="stats">
+            <div class="stat-box"><span>คะแนน</span><strong id="score">0</strong></div>
+            <div class="stat-box"><span>เปิดแล้ว</span><strong id="opened">0</strong></div>
+            <div class="stat-box"><span>ตอบแล้ว</span><strong id="attempts">0</strong></div>
+            <div class="stat-box"><span>ธาตุทั้งหมด</span><strong>118</strong></div>
+          </section>
+        </aside>
+
+        <section class="table-panel">
+          <div class="table-heading">
+            <div>
+              <h2>Periodic Table</h2>
+              <p>ตารางธาตุทั้ง 118 ธาตุ · แสดงเลขอะตอมและเลขหมู่</p>
+            </div>
+            <div class="table-count" id="tableCount">0 / 118</div>
+          </div>
+
+          <section class="table-section">
+            <div class="table-wrapper">
+              <div id="periodicTable" class="periodic-table"></div>
+            </div>
+          </section>
+
+          <section class="progress-section">
+            <div class="progress-info">
+              <span>ความคืบหน้า</span>
+              <strong id="progressText">0 / 118 ธาตุ</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+          </section>
+
+          <section class="legend">
+            <h3>หมวดหมู่ของธาตุ</h3>
+            <p class="legend-description">สีของช่องธาตุแบ่งตามหมวดหมู่ทางเคมี</p>
+            <div class="legend-list">
+              <div class="legend-item"><i class="legend-color alkali"></i><span>โลหะแอลคาไล</span></div>
+              <div class="legend-item"><i class="legend-color alkaline-earth"></i><span>โลหะแอลคาไลน์เอิร์ท</span></div>
+              <div class="legend-item"><i class="legend-color lanthanides"></i><span>แลนทาไนด์</span></div>
+              <div class="legend-item"><i class="legend-color actinides"></i><span>แอกทิไนด์</span></div>
+              <div class="legend-item"><i class="legend-color transition"></i><span>โลหะทรานซิชัน</span></div>
+              <div class="legend-item"><i class="legend-color post-transition"></i><span>โลหะหลังทรานซิชัน</span></div>
+              <div class="legend-item"><i class="legend-color other-nonmetals"></i><span>อโลหะทั่วไป</span></div>
+              <div class="legend-item"><i class="legend-color noble-gases"></i><span>แก๊สมีตระกูล</span></div>
+              <div class="legend-item"><i class="legend-color metalloids"></i><span>ธาตุกึ่งโลหะ</span></div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer>ELEMENT GAMES · MADE FOR LEARNING</footer>
+  </div>
+  <script src="practice.js"></script>
+</body>
+</html>
