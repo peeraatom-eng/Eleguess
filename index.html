@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Eleguess</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fbf4e7;
+      --green: #b9a8d9;
+      --green-dark: #62547f;
+      --brown: #d9b98c;
+      --brown-dark: #8b6a48;
+      --ink: #51483f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Prompt", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+
+      background:
+        radial-gradient(ellipse at 18% 18%, #f8e8d2 0%, transparent 34%),
+        radial-gradient(ellipse at 82% 22%, #e6e0f5 0%, transparent 32%),
+        radial-gradient(ellipse at 70% 78%, #e1efd9 0%, transparent 34%),
+        radial-gradient(ellipse at 28% 78%, #dceaf7 0%, transparent 35%),
+        linear-gradient(135deg, #fffdf6 0%, #fbf4e7 52%, #f4eddf 100%);
+    }
+
+    /* Background decoration */
+
+    .green-corner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 36%;
+      height: 38%;
+
+      background: linear-gradient(
+        135deg,
+        #f2dfb9,
+        #b9a8d9
+      );
+
+      clip-path: polygon(0 0, 100% 0, 78% 28%, 45% 65%, 0 100%);
+      border-bottom-right-radius: 28%;
+
+      opacity: 0.72;
+    }
+
+    .green-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 18%;
+
+      background: linear-gradient(170deg, #f5e4c5 0%, #dcebcf 28%, #d2e4f5 55%, #e1d3f1 78%, #f2d7e2 100%);
+
+      clip-path: polygon(
+        0 35%,
+        20% 10%,
+        40% 35%,
+        65% 55%,
+        85% 25%,
+        100% 10%,
+        100% 100%,
+        0 100%
+      );
+    }
+
+    /* Periodic table decoration */
+
+    .periodic-decoration {
+      position: absolute;
+      top: 5%;
+      left: -1%;
+
+      display: grid;
+      grid-template-columns: repeat(9, 32px);
+      gap: 4px;
+
+      opacity: 0.25;
+      transform: rotate(-2deg);
+    }
+
+    .periodic-decoration span {
+      width: 32px;
+      height: 32px;
+      border-radius: 5px;
+      background: #e8dff3;
+    }
+
+    .periodic-decoration span:nth-child(3n) {
+      background: #d9c9e9;
+    }
+
+    .periodic-decoration span:nth-child(2),
+    .periodic-decoration span:nth-child(4),
+    .periodic-decoration span:nth-child(7),
+    .periodic-decoration span:nth-child(8),
+    .periodic-decoration span:nth-child(10),
+    .periodic-decoration span:nth-child(11),
+    .periodic-decoration span:nth-child(15),
+    .periodic-decoration span:nth-child(17) {
+      opacity: 0;
+    }
+
+    /* Leaves */
+
+    .leaf {
+      position: absolute;
+      width: 110px;
+      height: 55px;
+
+      background: #d9c9e9;
+      border: 2px solid #8b7b9c;
+      border-radius: 100% 0 100% 0;
+
+      opacity: 0.9;
+    }
+
+    .leaf::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      top: 50%;
+      left: 0;
+
+      background: #8b7b9c;
+      transform: rotate(-10deg);
+    }
+
+    .leaf-left {
+      left: -45px;
+      bottom: 18%;
+      transform: rotate(-30deg);
+    }
+
+    .leaf-right {
+      right: -45px;
+      top: 24%;
+      transform: rotate(35deg);
+    }
+
+
+    /* Connected chemistry network: decorative links between floating objects */
+    .connection-network {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .62;
+    }
+    .connection-network path {
+      fill: none;
+      stroke: #d9c9e9;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 5 8;
+      animation: bondFlow 18s linear infinite;
+    }
+    .connection-network circle {
+      fill: #f4e8f5;
+      stroke: #b9a8d9;
+      stroke-width: 2;
+    }
+    @keyframes bondFlow {
+      to { stroke-dashoffset: -104; }
+    }
+
+    /* Main content */
+
+    .main-content {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 60px 24px 80px;
+      text-align: center;
+    }
+
+    /* Logo */
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(70px, 10vw, 150px);
+      font-weight: 900;
+      line-height: 1;
+
+      color: var(--green-dark);
+      letter-spacing: -5px;
+
+      text-shadow:
+        2px 3px 0 #e9bfd0,
+        4px 6px 0 #f3d4e1;
+
+      margin-bottom: 28px;
+    }
+
+    .logo::after {
+      content: "";
+      display: block;
+
+      width: 70%;
+      height: 5px;
+
+      margin: 12px auto 0;
+
+      background: var(--green);
+      border-radius: 50%;
+
+      transform: rotate(-2deg);
+    }
+
+    /* Thai title */
+
+    .thai-title {
+      font-family: "Kanit", sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+
+      width: fit-content;
+      max-width: 95%;
+
+      padding: 16px 34px;
+      margin-bottom: 36px;
+
+      border-radius: 50px;
+
+      background: #f4e8f5;
+      color: var(--green-dark);
+
+      font-size: clamp(16px, 2vw, 25px);
+      font-weight: 600;
+
+      box-shadow: inset 0 2px 5px #fff6e5;
+    }
+
+    .dot {
+      color: #b45c7d;
+      font-size: 22px;
+    }
+
+    /* Mode buttons */
+
+    .game-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .game-button,
+    .game-button:hover,
+    .game-button:focus,
+    .game-button:active {
+      text-decoration: none;
+    }
+
+    .game-button {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+
+      width: 50%;
+      min-height: 145px;
+
+      border: 4px solid #fff7e9;
+      border-radius: 36px;
+
+      font-family: "Playfair Display", serif;
+      font-size: clamp(25px, 3.5vw, 48px);
+      font-weight: 700;
+
+      color: #fff8ed;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 7px 0 #c88da6,
+        0 12px 18px #5b3e282d,
+        inset 0 0 0 2px #ffffff30;
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .game-button svg {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+
+      transition:
+        transform 0.35s ease,
+        filter 0.35s ease;
+    }
+
+    .practice {
+      background: linear-gradient(
+        145deg,
+        #d9c9e9,
+        #796a9b
+      );
+    }
+
+    .challenge {
+      background: linear-gradient(
+        145deg,
+        #d58aa8,
+        #796a9b
+      );
+    }
+
+    /* Practice hover */
+
+    .practice:hover {
+      transform: translateY(-8px) scale(1.02);
+
+      box-shadow:
+        0 12px 0 #c88da6,
+        0 20px 30px #796a9b45,
+        inset 0 0 0 2px #ffffff55;
+
+      filter: brightness(1.08);
+    }
+
+    .practice:hover svg {
+      transform: rotate(-8deg) scale(1.12);
+      filter: drop-shadow(0 4px 5px #26351b55);
+    }
+
+    /* Challenge hover */
+
+    .challenge:hover {
+      transform: translateY(-8px) scale(1.02);
+
+      box-shadow:
+        0 12px 0 #c88da6,
+        0 20px 30px #796a9b45,
+        inset 0 0 0 2px #ffffff55;
+
+      filter: brightness(1.08);
+    }
+
+    .challenge:hover svg {
+      transform: rotate(12deg) scale(1.12);
+      filter: drop-shadow(0 4px 5px #783b2255);
+    }
+
+    /* Light shine */
+
+    .game-button::before {
+      content: "";
+      position: absolute;
+
+      top: -50%;
+      left: -75%;
+
+      width: 45%;
+      height: 200%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff35,
+        transparent
+      );
+
+      transform: rotate(25deg);
+      transition: left 0.6s ease;
+
+      z-index: -1;
+    }
+
+    .game-button:hover::before {
+      left: 140%;
+    }
+
+    /* Click effect */
+
+    .game-button:active {
+      transform: translateY(3px) scale(0.98);
+
+      box-shadow:
+        0 3px 0 #c88da6,
+        0 5px 10px #5b3e2825;
+    }
+
+    /* Laboratory flask */
+
+    .lab-flask {
+      position: absolute;
+      bottom: 6%;
+      left: 4%;
+
+      width: 115px;
+      height: 190px;
+
+      opacity: 0.8;
+    }
+
+    .lab-flask svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Test tubes */
+
+    .lab-tubes {
+      position: absolute;
+      bottom: 12%;
+      right: 4%;
+
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+
+      padding: 12px;
+
+      border-bottom: 12px solid #8f3b60;
+      border-radius: 5px;
+
+      opacity: 0.8;
+    }
+
+    .tube {
+      width: 30px;
+      height: 100px;
+
+      border: 3px solid #3d4529;
+      border-radius: 8px 8px 18px 18px;
+
+      background: #fff8e8aa;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tube::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+
+      width: 100%;
+      height: 55%;
+
+      background: #b8d49a;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .tube:nth-child(2)::after {
+      background: #f2d18e;
+      height: 70%;
+    }
+
+    .tube:nth-child(3)::after {
+      background: #e6a5a8;
+      height: 45%;
+    }
+
+
+    /* Extra chemistry objects */
+    .chem-object {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .element-card {
+      width: 66px;
+      height: 76px;
+      padding: 7px 8px;
+      border: 2px solid #b7a3d2;
+      border-radius: 12px;
+      background: #fff7fbd9;
+      color: #8b7b9c;
+      box-shadow: 0 5px 0 #d6c6e5, 0 10px 18px #5b3e2818;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Prompt", sans-serif;
+      animation: cardFloat 5s ease-in-out infinite;
+    }
+
+    .element-card .atomic-number {
+      font-size: 11px;
+      line-height: 1;
+      opacity: .8;
+    }
+
+    .element-card strong {
+      font-family: "Playfair Display", serif;
+      font-size: 29px;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .element-card small {
+      font-size: 9px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .card-h { top: 22%; left: 8%; transform: rotate(-9deg); }
+    .card-he { top: 15%; right: 12%; transform: rotate(8deg); animation-delay: -1.5s; }
+    .card-c { bottom: 24%; right: 17%; transform: rotate(-7deg); animation-delay: -2.4s; }
+
+    .atom-art {
+      width: 115px;
+      height: 115px;
+      opacity: .62;
+      animation: atomDrift 7s ease-in-out infinite;
+    }
+
+    .atom-left { top: 19%; right: 5%; }
+    .atom-bottom { bottom: 21%; left: 20%; width: 78px; height: 78px; opacity: .42; animation-delay: -3s; }
+
+    .molecule {
+      width: 120px;
+      height: 65px;
+      opacity: .62;
+      animation: moleculeFloat 6s ease-in-out infinite;
+    }
+
+    .molecule-top { top: 7%; right: 28%; }
+    .molecule-bottom { bottom: 8%; right: 30%; width: 95px; animation-delay: -2s; }
+
+    .sparkle {
+      color: #b58a4e;
+      font-size: 25px;
+      line-height: 1;
+      opacity: .7;
+      animation: sparkle 3.5s ease-in-out infinite;
+    }
+
+    .sparkle-one { top: 29%; left: 24%; }
+    .sparkle-two { top: 17%; left: 48%; animation-delay: -1.2s; font-size: 18px; }
+    .sparkle-three { bottom: 29%; right: 8%; animation-delay: -2s; font-size: 21px; }
+
+    .bubble {
+      width: 13px;
+      height: 13px;
+      border: 2px solid #d7c2e8;
+      border-radius: 50%;
+      opacity: .55;
+      animation: bubbleRise 6s ease-in-out infinite;
+    }
+
+    .bubble-one { left: 14%; bottom: 30%; }
+    .bubble-two { left: 17%; bottom: 36%; width: 8px; height: 8px; animation-delay: -2s; }
+    .bubble-three { right: 22%; top: 35%; width: 10px; height: 10px; animation-delay: -3s; }
+
+    @keyframes cardFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -10px; }
+    }
+
+    @keyframes atomDrift {
+      0%, 100% { translate: 0 0; rotate: -4deg; }
+      50% { translate: 0 -8px; rotate: 4deg; }
+    }
+
+    @keyframes moleculeFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 7px -7px; }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: .35; scale: .8; }
+      50% { opacity: .9; scale: 1.15; }
+    }
+
+    @keyframes bubbleRise {
+      0%, 100% { translate: 0 0; opacity: .25; }
+      50% { translate: 4px -16px; opacity: .7; }
+    }
+
+    @media (max-width: 700px) {
+      .element-card { width: 46px; height: 55px; padding: 5px; border-radius: 9px; }
+      .element-card strong { font-size: 21px; }
+      .element-card .atomic-number { font-size: 8px; }
+      .element-card small { font-size: 7px; }
+      .card-h { top: 17%; left: 3%; }
+      .card-he { top: 13%; right: 4%; }
+      .card-c { bottom: 19%; right: 6%; }
+      .atom-art { width: 72px; height: 72px; }
+      .atom-left { top: 25%; right: 2%; }
+      .atom-bottom { display: none; }
+      .molecule { width: 75px; height: 42px; }
+      .molecule-top { top: 7%; right: 23%; }
+      .molecule-bottom { bottom: 7%; right: 27%; }
+      .sparkle-one { top: 25%; left: 17%; }
+      .sparkle-two { top: 13%; left: 42%; }
+      .sparkle-three { bottom: 23%; right: 4%; }
+      .bubble-one { left: 10%; bottom: 24%; }
+      .bubble-two { left: 13%; bottom: 30%; }
+      .bubble-three { right: 13%; top: 33%; }
+    }
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      .element-card { width: 48px; height: 56px; }
+      .element-card strong { font-size: 22px; }
+      .atom-art { width: 70px; height: 70px; }
+      .molecule { width: 80px; height: 44px; }
+      .card-h { top: 14%; left: 5%; }
+      .card-he { top: 12%; right: 7%; }
+      .card-c { bottom: 18%; right: 15%; }
+      .atom-bottom, .molecule-bottom, .sparkle-three { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .element-card, .atom-art, .molecule, .sparkle, .bubble {
+        animation: none;
+      }
+    }
+
+
+    /* More floating lab objects */
+    .mini-periodic {
+      position: absolute;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 24px);
+      gap: 5px;
+      opacity: .48;
+      transform: rotate(-8deg);
+      pointer-events: none;
+      animation: periodicSway 8s ease-in-out infinite;
+    }
+
+    .mini-periodic span {
+      width: 24px;
+      height: 27px;
+      border: 1.5px solid #b7a3d2;
+      border-radius: 5px;
+      background: #f4e8f5;
+      color: #796a9b;
+      display: grid;
+      place-items: center;
+      font: 700 10px "Prompt", sans-serif;
+      box-shadow: 0 2px 0 #d6c6e5;
+    }
+
+    .mini-periodic span:nth-child(2n) { background: #d9e0b8; }
+    .mini-periodic span:nth-child(3n) { background: #f1d0a8; }
+
+    .crystal {
+      width: 75px;
+      height: 105px;
+      opacity: .72;
+      animation: crystalFloat 6s ease-in-out infinite;
+    }
+
+    .crystal-left { left: 29%; top: 14%; }
+    .crystal-right { right: 28%; bottom: 17%; width: 58px; height: 82px; animation-delay: -2s; }
+
+    .pipette {
+      width: 95px;
+      height: 38px;
+      opacity: .65;
+      animation: pipetteDrift 7s ease-in-out infinite;
+    }
+
+    .pipette-left { left: 9%; top: 42%; transform: rotate(-24deg); }
+    .pipette-right { right: 9%; bottom: 34%; transform: rotate(22deg); animation-delay: -3s; }
+
+    .small-beaker {
+      width: 58px;
+      height: 75px;
+      opacity: .65;
+      animation: beakerBob 5.5s ease-in-out infinite;
+    }
+
+    .beaker-left { left: 24%; bottom: 13%; }
+    .beaker-right { right: 22%; top: 31%; animation-delay: -2.5s; }
+
+    .lab-star {
+      position: absolute;
+      z-index: 1;
+      color: #b9a8d9;
+      font-size: 30px;
+      opacity: .55;
+      pointer-events: none;
+      animation: starTwinkle 4s ease-in-out infinite;
+    }
+
+    .lab-star-a { left: 36%; top: 28%; }
+    .lab-star-b { right: 35%; bottom: 30%; font-size: 20px; animation-delay: -1.4s; }
+    .lab-star-c { right: 14%; top: 12%; font-size: 17px; animation-delay: -2.6s; }
+
+    @keyframes periodicSway {
+      0%, 100% { translate: 0 0; rotate: -3deg; }
+      50% { translate: 4px -8px; rotate: 3deg; }
+    }
+
+    @keyframes crystalFloat {
+      0%, 100% { translate: 0 0; rotate: -3deg; }
+      50% { translate: 0 -9px; rotate: 4deg; }
+    }
+
+    @keyframes pipetteDrift {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 8px -6px; }
+    }
+
+    @keyframes beakerBob {
+      0%, 100% { translate: 0 0; rotate: -2deg; }
+      50% { translate: 0 -7px; rotate: 2deg; }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: .25; scale: .85; }
+      50% { opacity: .75; scale: 1.1; }
+    }
+
+    @media (max-width: 700px) {
+      .mini-periodic { grid-template-columns: repeat(3, 17px); gap: 3px; }
+      .mini-periodic span { width: 17px; height: 20px; font-size: 7px; border-radius: 3px; }
+      .periodic-left { top: 31%; left: 2%; }
+      .periodic-right { top: 34%; right: 2%; }
+      .crystal { width: 43px; height: 62px; }
+      .crystal-left { left: 24%; top: 10%; }
+      .crystal-right { right: 23%; bottom: 15%; }
+      .pipette { width: 58px; height: 24px; }
+      .pipette-left { left: 3%; top: 46%; }
+      .pipette-right { right: 3%; bottom: 35%; }
+      .small-beaker { width: 38px; height: 50px; }
+      .beaker-left { left: 18%; bottom: 12%; }
+      .beaker-right { right: 17%; top: 30%; }
+      .lab-star-a { left: 31%; top: 26%; }
+      .lab-star-b { right: 29%; bottom: 26%; }
+      .lab-star-c { right: 10%; top: 15%; }
+    }
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      .mini-periodic { transform: scale(.75) rotate(-8deg); }
+      .periodic-left { top: 25%; left: 2%; }
+      .periodic-right { top: 25%; right: 2%; }
+      .crystal, .small-beaker, .lab-star-b { display: none; }
+      .pipette { width: 65px; }
+      .lab-star-a { top: 20%; left: 30%; }
+      .lab-star-c { top: 13%; right: 13%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mini-periodic, .crystal, .pipette, .small-beaker, .lab-star {
+        animation: none;
+      }
+    }
+
+    /* Portrait */
+
+    @media (max-width: 700px) {
+      .main-content {
+        padding: 90px 20px 100px;
+      }
+
+      .logo {
+        font-size: clamp(65px, 16vw, 105px);
+        letter-spacing: -3px;
+        margin-bottom: 24px;
+      }
+
+      .thai-title {
+        gap: 10px;
+        padding: 12px 18px;
+        margin-bottom: 32px;
+        font-size: 16px;
+      }
+
+      .game-buttons {
+        flex-direction: column;
+        gap: 20px;
+        max-width: 420px;
+      }
+
+      .game-button {
+        width: 100%;
+        min-height: 105px;
+        border-radius: 26px;
+        font-size: 32px;
+        gap: 18px;
+      }
+
+      .game-button svg {
+        width: 45px;
+        height: 45px;
+      }
+
+      .lab-flask {
+        width: 70px;
+        height: 115px;
+        left: -5px;
+        bottom: 3%;
+      }
+
+      .lab-tubes {
+        right: -5px;
+        bottom: 4%;
+        gap: 5px;
+        padding: 6px;
+      }
+
+      .tube {
+        width: 20px;
+        height: 65px;
+      }
+
+      .green-bottom {
+        height: 12%;
+      }
+
+      .leaf {
+        width: 70px;
+        height: 35px;
+      }
+    }
+
+    /* Landscape */
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      .main-content {
+        padding: 45px 30px 45px;
+      }
+
+      .logo {
+        font-size: clamp(55px, 12vh, 90px);
+        margin-bottom: 12px;
+        letter-spacing: -3px;
+      }
+
+      .logo::after {
+        margin-top: 7px;
+        height: 3px;
+      }
+
+      .thai-title {
+        padding: 8px 24px;
+        margin-bottom: 20px;
+        font-size: clamp(14px, 3vh, 20px);
+      }
+
+      .game-buttons {
+        max-width: 700px;
+        gap: 20px;
+      }
+
+      .game-button {
+        min-height: 85px;
+        border-radius: 25px;
+        font-size: clamp(24px, 5vh, 36px);
+        gap: 14px;
+      }
+
+      .game-button svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .lab-flask {
+        width: 65px;
+        height: 100px;
+        bottom: 2%;
+      }
+
+      .lab-tubes {
+        bottom: 3%;
+        right: 2%;
+      }
+
+      .tube {
+        height: 55px;
+        width: 18px;
+      }
+
+      .green-bottom {
+        height: 13%;
+      }
+    }
+
+    /* Very short landscape */
+
+    @media (orientation: landscape) and (max-height: 420px) {
+      .main-content {
+        padding: 35px 20px 25px;
+      }
+
+      .logo {
+        font-size: 52px;
+        margin-bottom: 8px;
+      }
+
+      .thai-title {
+        margin-bottom: 14px;
+        padding: 6px 18px;
+      }
+
+      .game-button {
+        min-height: 65px;
+        font-size: 25px;
+      }
+
+      .game-button svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .lab-flask,
+      .lab-tubes {
+        display: none;
+      }
+    }
+
+    /* Touch devices */
+
+    @media (hover: none) {
+      .game-button:hover {
+        transform: none;
+        filter: none;
+      }
+
+      .game-button:hover svg {
+        transform: none;
+      }
+    }
+
+    /* Reduced motion */
+
+    @media (prefers-reduced-motion: reduce) {
+      .game-button,
+      .game-button svg,
+      .game-button::before {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <svg class="connection-network" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M90 190 C210 110 285 160 390 245 S575 330 690 205 S900 110 1040 235 S1250 330 1370 190"/>
+      <path d="M70 620 C230 500 330 600 455 710 S700 820 830 670 S1080 500 1210 620 S1320 710 1400 590"/>
+      <path d="M210 330 C330 420 420 390 520 470 S730 560 860 450 S1080 360 1230 430"/>
+      <path d="M390 245 L455 710 M690 205 L830 670 M1040 235 L1210 620 M520 470 L830 670"/>
+      <circle cx="90" cy="190" r="7"/><circle cx="390" cy="245" r="8"/><circle cx="690" cy="205" r="8"/>
+      <circle cx="1040" cy="235" r="8"/><circle cx="1370" cy="190" r="7"/><circle cx="70" cy="620" r="7"/>
+      <circle cx="455" cy="710" r="8"/><circle cx="830" cy="670" r="8"/><circle cx="1210" cy="620" r="8"/>
+      <circle cx="1400" cy="590" r="7"/><circle cx="520" cy="470" r="7"/><circle cx="860" cy="450" r="7"/>
+    </svg>
+
+
+    <div class="green-corner"></div>
+    <div class="green-bottom"></div>
+
+    <!-- Periodic table decoration -->
+
+    <div class="periodic-decoration">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="leaf leaf-left"></div>
+    <div class="leaf leaf-right"></div>
+
+
+    <!-- Additional laboratory details -->
+    <div class="mini-periodic periodic-left" aria-hidden="true">
+      <span>Na</span><span>Mg</span><span>Al</span>
+      <span>Si</span><span>P</span><span>S</span>
+    </div>
+
+    <div class="mini-periodic periodic-right" aria-hidden="true">
+      <span>Fe</span><span>Co</span><span>Ni</span>
+      <span>Cu</span><span>Zn</span><span>Ag</span>
+    </div>
+
+    <svg class="chem-object crystal crystal-left" viewBox="0 0 80 110" aria-hidden="true">
+      <path d="M40 4 L67 34 L59 88 L40 105 L19 84 L11 35 Z"
+            fill="#d8e8c6" fill-opacity=".65" stroke="#b7a3d2" stroke-width="2.5"/>
+      <path d="M40 4 L40 105 M11 35 L59 88 M67 34 L19 84 M11 35 L40 48 L67 34"
+            fill="none" stroke="#a5b77d" stroke-width="1.5"/>
+      <path d="M40 48 L59 88 L40 105 L19 84 Z" fill="#d5e5b9" fill-opacity=".35"/>
+    </svg>
+
+    <svg class="chem-object crystal crystal-right" viewBox="0 0 80 110" aria-hidden="true">
+      <path d="M40 4 L67 34 L59 88 L40 105 L19 84 L11 35 Z"
+            fill="#f3ddb8" fill-opacity=".65" stroke="#b9a8d9" stroke-width="2.5"/>
+      <path d="M40 4 L40 105 M11 35 L59 88 M67 34 L19 84"
+            fill="none" stroke="#bd8753" stroke-width="1.5"/>
+    </svg>
+
+    <svg class="chem-object pipette pipette-left" viewBox="0 0 100 40" aria-hidden="true">
+      <path d="M8 20 L25 10 L72 10 L88 20 L72 30 L25 30 Z"
+            fill="#fff8e8" fill-opacity=".8" stroke="#b7a3d2" stroke-width="2.5"/>
+      <path d="M25 20 H72" stroke="#b9a8d9" stroke-width="5" stroke-linecap="round"/>
+      <path d="M88 20 L97 20" stroke="#b7a3d2" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="chem-object pipette pipette-right" viewBox="0 0 100 40" aria-hidden="true">
+      <path d="M8 20 L25 10 L72 10 L88 20 L72 30 L25 30 Z"
+            fill="#fff8e8" fill-opacity=".8" stroke="#b7a3d2" stroke-width="2.5"/>
+      <path d="M25 20 H72" stroke="#b9a8d9" stroke-width="5" stroke-linecap="round"/>
+      <path d="M88 20 L97 20" stroke="#b7a3d2" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="chem-object small-beaker beaker-left" viewBox="0 0 65 85" aria-hidden="true">
+      <path d="M16 5 H49 M22 5 V54 L8 72 Q5 80 16 80 H49 Q60 80 57 72 L43 54 V5"
+            fill="#fff8e8" fill-opacity=".72" stroke="#b7a3d2" stroke-width="2.5"/>
+      <path d="M13 61 H52 L57 72 Q60 80 49 80 H16 Q5 80 8 72 Z"
+            fill="#f1a9c6" fill-opacity=".8"/>
+      <circle cx="25" cy="68" r="3" fill="#fff4d6"/>
+      <circle cx="41" cy="74" r="2.5" fill="#fff4d6"/>
+    </svg>
+
+    <svg class="chem-object small-beaker beaker-right" viewBox="0 0 65 85" aria-hidden="true">
+      <path d="M16 5 H49 M22 5 V54 L8 72 Q5 80 16 80 H49 Q60 80 57 72 L43 54 V5"
+            fill="#fff8e8" fill-opacity=".72" stroke="#b7a3d2" stroke-width="2.5"/>
+      <path d="M13 61 H52 L57 72 Q60 80 49 80 H16 Q5 80 8 72 Z"
+            fill="#d9c9e9" fill-opacity=".78"/>
+    </svg>
+
+    <span class="lab-star lab-star-a" aria-hidden="true">✧</span>
+    <span class="lab-star lab-star-b" aria-hidden="true">✦</span>
+    <span class="lab-star lab-star-c" aria-hidden="true">✧</span>
+
+
+
+    <!-- Floating chemistry decorations -->
+    <div class="chem-object element-card card-h" aria-hidden="true">
+      <span class="atomic-number">1</span><strong>H</strong><small>Hydrogen</small>
+    </div>
+
+    <div class="chem-object element-card card-he" aria-hidden="true">
+      <span class="atomic-number">2</span><strong>He</strong><small>Helium</small>
+    </div>
+
+    <div class="chem-object element-card card-c" aria-hidden="true">
+      <span class="atomic-number">6</span><strong>C</strong><small>Carbon</small>
+    </div>
+
+    <svg class="chem-object atom-art atom-left" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="#b7a3d2" stroke-width="2.5">
+        <ellipse cx="60" cy="60" rx="48" ry="19" transform="rotate(45 60 60)"/>
+        <ellipse cx="60" cy="60" rx="48" ry="19" transform="rotate(-45 60 60)"/>
+        <ellipse cx="60" cy="60" rx="48" ry="19"/>
+      </g>
+      <circle cx="60" cy="60" r="7" fill="#b9a8d9"/>
+      <circle cx="25" cy="25" r="5" fill="#b9a8d9"/>
+      <circle cx="96" cy="60" r="5" fill="#b9a8d9"/>
+      <circle cx="60" cy="12" r="5" fill="#b9a8d9"/>
+    </svg>
+
+    <svg class="chem-object atom-art atom-bottom" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="#b7a3d2" stroke-width="3">
+        <ellipse cx="60" cy="60" rx="48" ry="19" transform="rotate(45 60 60)"/>
+        <ellipse cx="60" cy="60" rx="48" ry="19" transform="rotate(-45 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="7" fill="#b9a8d9"/>
+      <circle cx="25" cy="25" r="5" fill="#b9a8d9"/>
+      <circle cx="95" cy="95" r="5" fill="#b9a8d9"/>
+    </svg>
+
+    <svg class="chem-object molecule molecule-top" viewBox="0 0 130 70" aria-hidden="true">
+      <g stroke="#8a784f" stroke-width="3" stroke-linecap="round">
+        <path d="M27 35 L65 18 L103 40 L65 55 Z" fill="none"/>
+        <path d="M65 18 L65 55" fill="none"/>
+      </g>
+      <circle cx="27" cy="35" r="11" fill="#b9a8d9" stroke="#43552b" stroke-width="2"/>
+      <circle cx="65" cy="18" r="11" fill="#f1a9c6" stroke="#b9a8d9" stroke-width="2"/>
+      <circle cx="103" cy="40" r="11" fill="#d9c9e9" stroke="#783b22" stroke-width="2"/>
+      <circle cx="65" cy="55" r="11" fill="#b9a8d9" stroke="#43552b" stroke-width="2"/>
+    </svg>
+
+    <svg class="chem-object molecule molecule-bottom" viewBox="0 0 130 70" aria-hidden="true">
+      <g stroke="#8a784f" stroke-width="3" stroke-linecap="round">
+        <path d="M27 35 L65 18 L103 40" fill="none"/>
+      </g>
+      <circle cx="27" cy="35" r="11" fill="#f1a9c6" stroke="#b9a8d9" stroke-width="2"/>
+      <circle cx="65" cy="18" r="11" fill="#b9a8d9" stroke="#43552b" stroke-width="2"/>
+      <circle cx="103" cy="40" r="11" fill="#d9c9e9" stroke="#783b22" stroke-width="2"/>
+    </svg>
+
+    <span class="chem-object sparkle sparkle-one" aria-hidden="true">✦</span>
+    <span class="chem-object sparkle sparkle-two" aria-hidden="true">✧</span>
+    <span class="chem-object sparkle sparkle-three" aria-hidden="true">✦</span>
+    <span class="chem-object bubble bubble-one" aria-hidden="true"></span>
+    <span class="chem-object bubble bubble-two" aria-hidden="true"></span>
+    <span class="chem-object bubble bubble-three" aria-hidden="true"></span>
+
+
+    <!-- Main content -->
+
+    <main class="main-content">
+
+      <h1 class="logo">Eleguess</h1>
+
+      <div class="thai-title">
+        <span class="dot">•</span>
+        <span>เกมทายสัญลักษณ์ธาตุ</span>
+        <span class="dot">•</span>
+      </div>
+
+      <div class="game-buttons">
+
+        <!-- Practice: not connected yet -->
+
+        <a href="practice.html" class="game-button practice">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M3 5.5C6 4 9 4 12 6v14c-3-2-6-2-9-.5z"/>
+            <path d="M21 5.5C18 4 15 4 12 6v14c3-2 6-2 9-.5z"/>
+          </svg>
+
+          <span>Practice</span>
+
+        </a>
+
+        <!-- Challenge: not connected yet -->
+
+        <a href="challenge.html" class="game-button challenge">
+
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="9"/>
+            <path d="M12 8v5l3 2"/>
+            <path d="M9 2h6"/>
+            <path d="M12 2v2"/>
+          </svg>
+
+          <span>Challenge</span>
+
+        </a>
+
+      </div>
+
+    </main>
+
+    <!-- Flask decoration -->
+
+    <div class="lab-flask">
+      <svg viewBox="0 0 100 180">
+
+        <path
+          d="M35 5h30v45l30 100a15 15 0 0 1-14 20H19a15 15 0 0 1-14-20L35 50z"
+          fill="#fff8e8"
+          stroke="#8f3b60"
+          stroke-width="4"
+        />
+
+        <path
+          d="M24 105h52l19 45a15 15 0 0 1-14 20H19a15 15 0 0 1-14-20z"
+          fill="#b9a8d9"
+          stroke="#8f3b60"
+          stroke-width="2"
+        />
+
+        <path
+          d="M35 5h30v10H35z"
+          fill="#fff8e8"
+          stroke="#8f3b60"
+          stroke-width="4"
+        />
+
+        <circle cx="40" cy="125" r="5" fill="#fff3d6"/>
+        <circle cx="62" cy="145" r="4" fill="#fff3d6"/>
+        <circle cx="48" cy="105" r="3" fill="#fff3d6"/>
+
+      </svg>
+    </div>
+
+    <!-- Test tubes -->
+
+    <div class="lab-tubes">
+      <div class="tube"></div>
+      <div class="tube"></div>
+      <div class="tube"></div>
+    </div>
+
+  </div>
+
+</body>
+</html>
